@@ -1,0 +1,77 @@
+{
+  "selected_variant": "B: tuned forest",
+  "best_params_B": {
+    "rf__min_samples_leaf": 1,
+    "rf__max_samples": null,
+    "rf__max_features": 0.33,
+    "rf__max_depth": 30
+  },
+  "best_params_C": {
+    "regressor__rf__min_samples_leaf": 1,
+    "regressor__rf__max_samples": null,
+    "regressor__rf__max_features": 0.7,
+    "regressor__rf__max_depth": 30
+  },
+  "cv_comparison": [
+    {
+      "variant": "A: default forest",
+      "cv_rmse": 50509.9594,
+      "cv_rmse_std": 906.072,
+      "cv_r2": 0.8093,
+      "train_r2": 0.9739
+    },
+    {
+      "variant": "B: tuned forest",
+      "cv_rmse": 49246.5473,
+      "cv_rmse_std": 975.489,
+      "cv_r2": 0.8187,
+      "train_r2": 0.9751
+    },
+    {
+      "variant": "C: tuned forest, log target",
+      "cv_rmse": 50153.7232,
+      "cv_rmse_std": 1346.9665,
+      "cv_r2": 0.812,
+      "train_r2": 0.9683
+    }
+  ],
+  "oob_rmse_by_trees": {
+    "25": 52410.0,
+    "50": 50416.0,
+    "100": 49363.0,
+    "200": 48777.0,
+    "300": 48676.0,
+    "500": 48425.0
+  },
+  "baseline_test": {
+    "train_r2": 0.9747434360071393,
+    "test_r2": 0.8226361260516779,
+    "train_rmse": 18387.056498992897,
+    "test_rmse": 48079.20548580017,
+    "test_mae": 31672.890701711884
+  },
+  "final_test": {
+    "train_r2": 0.9759488719587863,
+    "test_r2": 0.8310995072071967,
+    "train_rmse": 17942.906838492374,
+    "test_rmse": 46918.07202751602,
+    "test_mae": 31474.82665689589
+  },
+  "decision_tree_test": {
+    "test_r2": 0.751,
+    "test_rmse": 57008,
+    "test_mae": 37674
+  },
+  "permutation_importance_usd": {
+    "median_income": 41405.0,
+    "total_rooms": 32483.0,
+    "ocean_proximity": 23570.0,
+    "population": 22956.0,
+    "households": 20387.0,
+    "longitude": 17348.0,
+    "latitude": 15619.0,
+    "total_bedrooms": 10704.0,
+    "housing_median_age": 5492.0
+  },
+  "runtime_s": 2256
+}

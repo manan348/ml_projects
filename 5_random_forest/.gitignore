@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local MLflow runs (created by --track without a remote server)
+mlflow.db
+mlruns/
+mlartifacts/
+
+# Saved models (re-create by running the scripts)
+*.joblib
+*.pkl
+
+# Original notebooks and the Adult data they used: kept locally, not published
+archive/
