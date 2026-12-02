@@ -1,0 +1,118 @@
+{
+  "rows": {
+    "train": 36168,
+    "test": 9043,
+    "tuning_sample": 10000
+  },
+  "best_params": {
+    "linear": {
+      "model__C": 0.01
+    },
+    "rbf": {
+      "model__C": 10,
+      "model__gamma": 0.01
+    },
+    "poly": {
+      "model__C": 1,
+      "model__coef0": 1.0,
+      "model__degree": 2,
+      "model__gamma": 0.05
+    },
+    "sigmoid": {
+      "model__C": 1,
+      "model__coef0": 0.0,
+      "model__gamma": 0.01
+    }
+  },
+  "test": {
+    "Logistic regression": {
+      "pr_auc": 0.4122,
+      "roc_auc": 0.7724,
+      "f1": 0.3787,
+      "precision": 0.2686,
+      "recall": 0.6418,
+      "balanced_accuracy": 0.7051,
+      "cv_pr_auc_sample": NaN
+    },
+    "SVM (linear)": {
+      "pr_auc": 0.4083,
+      "roc_auc": 0.7724,
+      "f1": 0.3824,
+      "precision": 0.271,
+      "recall": 0.6493,
+      "balanced_accuracy": 0.709,
+      "cv_pr_auc_sample": 0.3921
+    },
+    "SVM (rbf)": {
+      "pr_auc": 0.4252,
+      "roc_auc": 0.7928,
+      "f1": 0.4541,
+      "precision": 0.3669,
+      "recall": 0.5955,
+      "balanced_accuracy": 0.7297,
+      "cv_pr_auc_sample": 0.3948
+    },
+    "SVM (poly)": {
+      "pr_auc": 0.4227,
+      "roc_auc": 0.7918,
+      "f1": 0.4603,
+      "precision": 0.3775,
+      "recall": 0.5898,
+      "balanced_accuracy": 0.7305,
+      "cv_pr_auc_sample": 0.3949
+    },
+    "SVM (sigmoid)": {
+      "pr_auc": 0.3747,
+      "roc_auc": 0.7525,
+      "f1": 0.3728,
+      "precision": 0.2687,
+      "recall": 0.6087,
+      "balanced_accuracy": 0.6946,
+      "cv_pr_auc_sample": 0.3662
+    }
+  },
+  "best_model": "SVM (rbf)",
+  "test_by_age": [
+    {
+      "age": "30-44",
+      "rows": 4748,
+      "positive_rate": 0.0986,
+      "predicted_positive_rate": 0.1514,
+      "roc_auc": 0.7856,
+      "precision": 0.3519,
+      "recall": 0.5406,
+      "f1": 0.4263
+    },
+    {
+      "age": "45-59",
+      "rows": 2749,
+      "positive_rate": 0.1037,
+      "predicted_positive_rate": 0.1481,
+      "roc_auc": 0.7702,
+      "precision": 0.3661,
+      "recall": 0.5228,
+      "f1": 0.4306
+    },
+    {
+      "age": "60+",
+      "rows": 219,
+      "positive_rate": 0.4292,
+      "predicted_positive_rate": 0.9087,
+      "roc_auc": 0.5957,
+      "precision": 0.4422,
+      "recall": 0.9362,
+      "f1": 0.6007
+    },
+    {
+      "age": "<30",
+      "rows": 1327,
+      "positive_rate": 0.159,
+      "predicted_positive_rate": 0.2954,
+      "roc_auc": 0.7802,
+      "precision": 0.3571,
+      "recall": 0.6635,
+      "f1": 0.4643
+    }
+  ],
+  "runtime_s": 971
+}
