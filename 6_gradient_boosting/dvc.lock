@@ -1,0 +1,146 @@
+schema: '2.0'
+stages:
+  eda:
+    cmd: python run_eda.py
+    deps:
+    - path: data/cardio_train.csv
+      hash: md5
+      md5: 71c46a70f7ba9e3e4736ae73ecd5bac9
+      size: 2941524
+    - path: data/diabetes_dataset.csv
+      hash: md5
+      md5: a190ccd0e6c59538f85ad6d76a5509b5
+      size: 14365521
+    - path: run_eda.py
+      hash: md5
+      md5: 18558c52b10f1e9aecf7acc70a912de0
+      size: 3260
+    - path: src
+      hash: md5
+      md5: 1259a7c87bfdb697b89f6d1f1ef5fdc0.dir
+      size: 26156
+      nfiles: 9
+    outs:
+    - path: outputs/eda_cardio.md
+      hash: md5
+      md5: fb2c07baf40107f5074460a579f8b6c4
+      size: 3074
+    - path: outputs/eda_cardio_distributions.png
+      hash: md5
+      md5: 68f808badb7a9636ca1496f8c10fcef6
+      size: 92304
+    - path: outputs/eda_diabetes.md
+      hash: md5
+      md5: 07b04c6962acfff853365e560359f65f
+      size: 4855
+    - path: outputs/eda_diabetes_distributions.png
+      hash: md5
+      md5: a038eb7c2d4f9f87bebb60ef05969a85
+      size: 214273
+    - path: outputs/eda_movielens.md
+      hash: md5
+      md5: dfaee11fd434232a00c2fe2e637f34ba
+      size: 1354
+    - path: outputs/eda_movielens.png
+      hash: md5
+      md5: e68d0a330ac2066f79c293657aee0288
+      size: 53775
+  train_cardio:
+    cmd: python train_cardio.py
+    deps:
+    - path: data/cardio_train.csv
+      hash: md5
+      md5: 71c46a70f7ba9e3e4736ae73ecd5bac9
+      size: 2941524
+    - path: src
+      hash: md5
+      md5: 1259a7c87bfdb697b89f6d1f1ef5fdc0.dir
+      size: 26156
+      nfiles: 9
+    - path: train_cardio.py
+      hash: md5
+      md5: f518707b6508cbbccc16e888c4178c9a
+      size: 4076
+    outs:
+    - path: outputs/cardio_feature_importance.png
+      hash: md5
+      md5: c2338e384f7a4657c56631618af639c2
+      size: 37796
+    - path: outputs/cardio_metrics.json
+      hash: md5
+      md5: a66ccf33a037521776de72ebdcb40fc0
+      size: 3748
+    - path: outputs/cardio_model_comparison.png
+      hash: md5
+      md5: 87f4267e15041df0ce58c46e94f47230
+      size: 35267
+    - path: outputs/cardio_roc_curves.png
+      hash: md5
+      md5: b2164055f4cad4bcf94da65c51871c0f
+      size: 58206
+  train_diabetes:
+    cmd: python train_diabetes.py
+    deps:
+    - path: data/diabetes_dataset.csv
+      hash: md5
+      md5: a190ccd0e6c59538f85ad6d76a5509b5
+      size: 14365521
+    - path: src
+      hash: md5
+      md5: 1259a7c87bfdb697b89f6d1f1ef5fdc0.dir
+      size: 26156
+      nfiles: 9
+    - path: train_diabetes.py
+      hash: md5
+      md5: 043155d0486c1728b3c44f9622e4e45d
+      size: 3235
+    outs:
+    - path: outputs/diabetes_actual_vs_predicted.png
+      hash: md5
+      md5: beca1ffe298dd89204ed5d1d208990f0
+      size: 43848
+    - path: outputs/diabetes_metrics.json
+      hash: md5
+      md5: c79b3b331ee5a6a35c444640be2650c5
+      size: 1707
+    - path: outputs/diabetes_model_comparison.png
+      hash: md5
+      md5: 5a7ae2016e3ae786075ff3677506ed80
+      size: 30552
+  train_ranking:
+    cmd: python train_ranking.py
+    deps:
+    - path: data/ml-1m/movies.dat
+      hash: md5
+      md5: ef9fd9ff8d1b33faf73e2122c371e910
+      size: 171308
+    - path: data/ml-1m/ratings.dat
+      hash: md5
+      md5: a89aa3591bc97d6d4e0c89459ff39362
+      size: 24594131
+    - path: data/ml-1m/users.dat
+      hash: md5
+      md5: 681c0711d0d4548cd3d4718a49c2dcd8
+      size: 134368
+    - path: src
+      hash: md5
+      md5: 1259a7c87bfdb697b89f6d1f1ef5fdc0.dir
+      size: 26156
+      nfiles: 9
+    - path: train_ranking.py
+      hash: md5
+      md5: 233d39d939209b90a2730f489f34a023
+      size: 4388
+    outs:
+    - path: outputs/ranking_feature_importance.png
+      hash: md5
+      md5: d3e0afa29db19fc723f26d871511b431
+      size: 42194
+    - path: outputs/ranking_metrics.json
+      hash: md5
+      md5: 03600bbb18a9fa3f401bddcfbfe0d8ba
+      size: 1182
+    - path: outputs/ranking_ndcg_comparison.png
+      hash: md5
+      md5: 68a7f11996b48b0ee83f8532d3302e20
+      size: 42572

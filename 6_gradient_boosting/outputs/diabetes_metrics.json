@@ -1,0 +1,72 @@
+{
+  "rows": {
+    "train": 80000,
+    "test": 20000
+  },
+  "best_params": {
+    "Linear regression": {},
+    "scikit-learn GB": {
+      "model__n_estimators": 600,
+      "model__max_depth": 3,
+      "model__learning_rate": 0.05
+    },
+    "XGBoost": {
+      "model__subsample": 1.0,
+      "model__n_estimators": 1000,
+      "model__max_depth": 3,
+      "model__learning_rate": 0.05,
+      "model__colsample_bytree": 1.0
+    },
+    "LightGBM": {
+      "model__subsample_freq": 1,
+      "model__subsample": 1.0,
+      "model__num_leaves": 31,
+      "model__n_estimators": 1000,
+      "model__min_child_samples": 50,
+      "model__learning_rate": 0.05,
+      "model__colsample_bytree": 1.0
+    }
+  },
+  "test": {
+    "Linear regression": {
+      "cv_rmse": 0.72786,
+      "r2": 0.99328,
+      "rmse": 0.74453,
+      "mae": 0.43926
+    },
+    "scikit-learn GB": {
+      "cv_rmse": 0.24152,
+      "r2": 0.99934,
+      "rmse": 0.23358,
+      "mae": 0.18347
+    },
+    "XGBoost": {
+      "cv_rmse": 0.21288,
+      "r2": 0.99952,
+      "rmse": 0.19958,
+      "mae": 0.15522
+    },
+    "LightGBM": {
+      "cv_rmse": 0.24314,
+      "r2": 0.99937,
+      "rmse": 0.22765,
+      "mae": 0.17707
+    }
+  },
+  "best_model": "XGBoost",
+  "permutation_importance_rmse": {
+    "family_history_diabetes": 9.1585,
+    "age": 5.9978,
+    "physical_activity_minutes_per_week": 4.1408,
+    "bmi": 2.0791,
+    "hdl_cholesterol": 1.2701,
+    "diet_score": 1.0908,
+    "screen_time_hours_per_day": 0.789,
+    "triglycerides": 0.6121,
+    "glucose_fasting": 0.0,
+    "systolic_bp": 0.0,
+    "smoking_status": 0.0,
+    "income_level": 0.0
+  },
+  "runtime_s": 967
+}

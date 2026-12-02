@@ -1,0 +1,72 @@
+stages:
+  eda:
+    cmd: python run_eda.py
+    deps:
+      - run_eda.py
+      - src
+      - data/cardio_train.csv
+      - data/diabetes_dataset.csv
+    outs:
+      - outputs/eda_cardio.md:
+          cache: false
+      - outputs/eda_diabetes.md:
+          cache: false
+      - outputs/eda_movielens.md:
+          cache: false
+    plots:
+      - outputs/eda_cardio_distributions.png:
+          cache: false
+      - outputs/eda_diabetes_distributions.png:
+          cache: false
+      - outputs/eda_movielens.png:
+          cache: false
+
+  train_cardio:
+    cmd: python train_cardio.py
+    deps:
+      - train_cardio.py
+      - src
+      - data/cardio_train.csv
+    metrics:
+      - outputs/cardio_metrics.json:
+          cache: false
+    plots:
+      - outputs/cardio_model_comparison.png:
+          cache: false
+      - outputs/cardio_roc_curves.png:
+          cache: false
+      - outputs/cardio_feature_importance.png:
+          cache: false
+
+  train_diabetes:
+    cmd: python train_diabetes.py
+    deps:
+      - train_diabetes.py
+      - src
+      - data/diabetes_dataset.csv
+    metrics:
+      - outputs/diabetes_metrics.json:
+          cache: false
+    plots:
+      - outputs/diabetes_model_comparison.png:
+          cache: false
+      - outputs/diabetes_actual_vs_predicted.png:
+          cache: false
+
+  # MovieLens may not be redistributed: it is a local dependency only (download it into data/ml-1m/).
+  train_ranking:
+    cmd: python train_ranking.py
+    deps:
+      - train_ranking.py
+      - src
+      - data/ml-1m/ratings.dat
+      - data/ml-1m/users.dat
+      - data/ml-1m/movies.dat
+    metrics:
+      - outputs/ranking_metrics.json:
+          cache: false
+    plots:
+      - outputs/ranking_ndcg_comparison.png:
+          cache: false
+      - outputs/ranking_feature_importance.png:
+          cache: false

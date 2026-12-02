@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+catboost_info/
+.vscode/
+.idea/
+
+# MovieLens 1M may not be redistributed: download it into data/ml-1m/ (see README)
+data/ml-1m/
+
+# Original notebooks and unused data: kept locally, not published
+archive/

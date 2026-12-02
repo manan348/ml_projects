@@ -1,0 +1,53 @@
+{
+  "users": 6040,
+  "rows": {
+    "train": 700243,
+    "val": 99950,
+    "test": 200016
+  },
+  "best_params": {
+    "depth": 6,
+    "learning_rate": 0.1,
+    "trees": 324
+  },
+  "validation_ndcg@10": 0.8513412331485648,
+  "test_ndcg@10": {
+    "Baseline: random": 0.6983,
+    "Baseline: popularity": 0.768,
+    "Baseline: movie average": 0.8178,
+    "Baseline: user genre affinity": 0.7334,
+    "CatBoost ranker (YetiRank)": 0.8206
+  },
+  "feature_importance": {
+    "movie_mean": 0.023,
+    "user_genre_minus_user": 0.002,
+    "user_count_log": 0.0,
+    "Drama": 0.0,
+    "movie_count_log": 0.0,
+    "movie_age_when_rated": 0.0,
+    "user_genre_mean": 0.0,
+    "War": 0.0,
+    "age": 0.0,
+    "user_mean": 0.0,
+    "year": 0.0,
+    "Western": 0.0,
+    "Action": 0.0,
+    "Film-Noir": 0.0,
+    "gender": 0.0,
+    "Thriller": 0.0,
+    "Comedy": 0.0,
+    "Documentary": 0.0,
+    "occupation": 0.0,
+    "Animation": 0.0,
+    "Horror": 0.0,
+    "Mystery": 0.0,
+    "Romance": 0.0,
+    "Sci-Fi": 0.0,
+    "Musical": -0.0,
+    "Crime": -0.0,
+    "Children's": -0.0,
+    "Adventure": -0.0,
+    "Fantasy": -0.0
+  },
+  "runtime_s": 2695
+}
