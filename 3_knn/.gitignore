@@ -28,3 +28,4 @@ mlartifacts/
 # Git by DVC (see creditcard.csv.dvc and the README). Concrete_Data.xls is small
 # and is tracked directly in Git.
 /creditcard.csv
+/Concrete_Data.xls

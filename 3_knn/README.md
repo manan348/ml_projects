@@ -222,41 +222,13 @@ Each run logs its parameters (best `k`, weights, threshold, variant), metrics (t
 
 ### Get the dataset (DVC)
 
-After cloning from DagsHub, fetch the large file with:
+After cloning, fetch the data (both datasets are versioned with DVC) from the repository root:
 
 ```bash
 pip install dvc
 dvc pull
 ```
 
-### Publish this folder to GitHub and DagsHub (one-time)
+### Publishing
 
-Run these in the VS Code terminal from the `3-KNN` folder. Replace `<user>` and `<repo>` with your own names. Create an empty repository on each site first (GitHub: *New repository*; DagsHub: *Create → New Repository*), without adding a README or license there.
-
-```bash
-# 0. Only if Git says "detected dubious ownership" (folder copied from another account):
-git config --global --add safe.directory "D:/Ml Projects/Files for github/3-KNN"
-
-# 1. Point DVC at DagsHub storage. --local keeps your token OUT of Git.
-dvc remote add -d origin https://dagshub.com/<user>/<repo>.dvc
-dvc remote modify origin --local auth basic
-dvc remote modify origin --local user <user>
-dvc remote modify origin --local password <your-dagshub-token>
-
-# 2. Commit everything. creditcard.csv is NOT included (ignored by Git, tracked by DVC).
-git add .
-git status          # check: creditcard.csv must NOT be listed
-git commit -m "Add KNN fraud detection and concrete strength projects"
-
-# 3. Upload the 150 MB dataset to DagsHub storage
-dvc push
-
-# 4. Push the code
-git remote add dagshub https://dagshub.com/<user>/<repo>.git
-git push -u dagshub main
-
-git remote add github https://github.com/<user>/<repo>.git
-git push -u github main
-```
-
-The GitHub copy has the code, plots and the `creditcard.csv.dvc` pointer; the data itself lives on DagsHub (or Kaggle). If GitHub or DagsHub asks for a password when pushing, use a personal access token, not your account password.
+This folder is part of the `ml_projects` repository, which has a single DVC project at its root. See the [main README](../README.md) for `dvc pull`, `dvc repro` and how code and data are pushed.

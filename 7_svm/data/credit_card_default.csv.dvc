@@ -1,0 +1,5 @@
+outs:
+- md5: 50b58a0155974d8d22a10691158c2694
+  size: 2897209
+  hash: md5
+  path: credit_card_default.csv

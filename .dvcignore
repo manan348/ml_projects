@@ -1,0 +1,6 @@
+# Files DVC ignores when hashing pipeline dependencies (e.g. the src/ folders)
+__pycache__/
+*.pyc
+.pytest_cache/
+catboost_info/
+.ipynb_checkpoints/

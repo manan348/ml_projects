@@ -159,7 +159,7 @@ pip install -r requirements-dagshub.txt    # optional: dvc, mlflow, dagshub
 ├── decision_tree_regression.py       # California housing, 3 tree variants
 ├── decision_tree_classification.py   # Olist is_late + bad_review, 3 variants each
 ├── tracking.py                       # optional MLflow / DagsHub tracking (--track)
-├── housing.csv                       # 1.4 MB, kept in Git
+├── housing.csv.dvc                   # DVC pointer (data on DagsHub)
 ├── olist_*.csv.dvc, product_category_name_translation.csv.dvc   # DVC pointers (data on DagsHub)
 ├── decision_tree_*.ipynb             # original notebooks (superseded, see above)
 ├── outputs/                          # figures + regression_metrics.json + classification_metrics.json
@@ -182,7 +182,7 @@ All seeds are fixed to 42.
 
 ```bash
 pip install dvc
-dvc pull          # downloads the Olist CSVs from DagsHub storage
+dvc pull          # from the repository root: downloads all datasets from DagsHub storage
 ```
 
 Alternatively, download them from Kaggle (link above) into this folder.

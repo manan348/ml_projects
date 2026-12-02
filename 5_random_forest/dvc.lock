@@ -1,0 +1,117 @@
+schema: '2.0'
+stages:
+  eda:
+    cmd: python run_eda.py
+    deps:
+    - path: data/weatherAUS.csv
+      hash: md5
+      md5: 38be9d9fce05fc044df3443939cdd18d
+      size: 14239516
+    - path: run_eda.py
+      hash: md5
+      md5: 8509267bba7a984d5375843c4847a91a
+      size: 846
+    - path: src
+      hash: md5
+      md5: 4f700efb4014fef8be8dd09d4f805b5d.dir
+      size: 42124
+      nfiles: 10
+    outs:
+    - path: outputs/eda_correlation.png
+      hash: md5
+      md5: b35c9548107fe56d1c460a4a62b7c049
+      size: 230891
+    - path: outputs/eda_missing_by_location.png
+      hash: md5
+      md5: d334fb981eb3ae842364bdefdfca9cca
+      size: 137466
+    - path: outputs/eda_numeric_distributions.png
+      hash: md5
+      md5: 480ab374353e442faf5a1b89476bc857
+      size: 306437
+    - path: outputs/eda_numeric_stats.csv
+      hash: md5
+      md5: 272b4d5aaec57b597ece388dc253f1d2
+      size: 2389
+    - path: outputs/eda_summary.md
+      hash: md5
+      md5: 9272206cc44586bea739e3c31679c490
+      size: 12681
+    - path: outputs/eda_target_balance.png
+      hash: md5
+      md5: 34e8f01bf05d803f0b2612b9a95a99ba
+      size: 44649
+  train_classifier:
+    cmd: python train_classifier.py
+    deps:
+    - path: data/weatherAUS.csv
+      hash: md5
+      md5: 38be9d9fce05fc044df3443939cdd18d
+      size: 14239516
+    - path: src
+      hash: md5
+      md5: 4f700efb4014fef8be8dd09d4f805b5d.dir
+      size: 42124
+      nfiles: 10
+    - path: train_classifier.py
+      hash: md5
+      md5: 78aaa5bbd54bda4fcb5c0c3562d493c0
+      size: 11283
+    outs:
+    - path: outputs/classification_bias_by_station.png
+      hash: md5
+      md5: 26c7343eb30778d36768d85b9dd98fff
+      size: 220032
+    - path: outputs/classification_cv_comparison.csv
+      hash: md5
+      md5: ca8c8067d3869f205d0aa2b7effcf3a6
+      size: 1952
+    - path: outputs/classification_feature_importance.png
+      hash: md5
+      md5: abd4d7c910f8db7af546641b8cff8b95
+      size: 128539
+    - path: outputs/classification_metrics.json
+      hash: md5
+      md5: 0a6e331916253b476611f44135b798dc
+      size: 19897
+    - path: outputs/classification_test_results.png
+      hash: md5
+      md5: 4a3cec3141b1a79dcaf0a35905417ef4
+      size: 241341
+    - path: outputs/classification_variant_comparison.png
+      hash: md5
+      md5: 9496e750f35362e38cfec8c170fa1765
+      size: 63158
+  train_regressor:
+    cmd: python train_regressor.py
+    deps:
+    - path: data/housing.csv
+      hash: md5
+      md5: e2727d25f2d2ef8d2735abe99540ec51
+      size: 1444170
+    - path: src
+      hash: md5
+      md5: 4f700efb4014fef8be8dd09d4f805b5d.dir
+      size: 42124
+      nfiles: 10
+    - path: train_regressor.py
+      hash: md5
+      md5: d36cfa79752950c78fa9692b8171b9ea
+      size: 6890
+    outs:
+    - path: outputs/regression_actual_vs_predicted.png
+      hash: md5
+      md5: d40e7b910b34022a2d427acaca973bac
+      size: 146002
+    - path: outputs/regression_feature_importance.png
+      hash: md5
+      md5: 5ae639a517e2985849a8ca3428848a30
+      size: 39253
+    - path: outputs/regression_metrics.json
+      hash: md5
+      md5: eee6a4743a99df83fa492d40882d06b3
+      size: 1923
+    - path: outputs/regression_variant_comparison.png
+      hash: md5
+      md5: 7000bc41c08d73003a7d44ff686f925c
+      size: 32189

@@ -25,7 +25,7 @@ mlruns/
 mlartifacts/
 
 # The Olist CSVs (~120 MB together) are versioned with DVC, not Git.
-# `dvc add` appends one entry per file below. housing.csv is small and stays in Git.
+# `dvc add` appends one entry per file below (all datasets, including housing.csv).
 /olist_customers_dataset.csv
 /olist_geolocation_dataset.csv
 /olist_orders_dataset.csv
@@ -35,3 +35,4 @@ mlartifacts/
 /olist_products_dataset.csv
 /olist_sellers_dataset.csv
 /product_category_name_translation.csv
+/housing.csv

@@ -1,0 +1,5 @@
+outs:
+- md5: 38be9d9fce05fc044df3443939cdd18d
+  size: 14239516
+  hash: md5
+  path: weatherAUS.csv

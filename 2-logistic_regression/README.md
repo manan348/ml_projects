@@ -168,5 +168,5 @@ pip install -r requirements.txt
 ## Usage
 
 1. Install the dependencies listed in `requirements.txt`.
-2. Make sure the CSV files are in the same directory as the notebooks.
+2. Get the CSV files: run `dvc pull` from the repository root (data is versioned with DVC on DagsHub, see the [main README](../README.md)).
 3. Open any notebook in Jupyter Lab or Jupyter Notebook and run all cells.

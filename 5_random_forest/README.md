@@ -51,7 +51,7 @@ Each project splits the data first, keeps all preprocessing inside a pipeline, c
 ├── train_regressor.py    # housing prices
 ├── src/                  # data, features, pipelines, validation, metrics, eda, plots, tracking
 ├── tests/                # unit tests
-├── data/                 # weatherAUS.csv, housing.csv
+├── data/                 # *.csv.dvc pointers (dvc pull fetches weatherAUS.csv, housing.csv)
 └── outputs/              # figures and metrics
 ```
 
@@ -59,6 +59,7 @@ Each project splits the data first, keeps all preprocessing inside a pipeline, c
 
 ```bash
 pip install -r requirements.txt
+dvc pull                 # from the repository root: fetches the data (DVC, stored on DagsHub)
 python run_eda.py
 python train_classifier.py     # ~50 min (add --fast for a quick run)
 python train_regressor.py      # ~40 min (add --fast for a quick run)

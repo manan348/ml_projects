@@ -1,0 +1,60 @@
+stages:
+  eda:
+    cmd: python run_eda.py
+    deps:
+      - run_eda.py
+      - src
+      - data/weatherAUS.csv
+    outs:
+      - outputs/eda_summary.md:
+          cache: false
+      - outputs/eda_numeric_stats.csv:
+          cache: false
+    plots:
+      - outputs/eda_numeric_distributions.png:
+          cache: false
+      - outputs/eda_missing_by_location.png:
+          cache: false
+      - outputs/eda_target_balance.png:
+          cache: false
+      - outputs/eda_correlation.png:
+          cache: false
+
+  train_classifier:
+    cmd: python train_classifier.py
+    deps:
+      - train_classifier.py
+      - src
+      - data/weatherAUS.csv
+    outs:
+      - outputs/classification_cv_comparison.csv:
+          cache: false
+    metrics:
+      - outputs/classification_metrics.json:
+          cache: false
+    plots:
+      - outputs/classification_variant_comparison.png:
+          cache: false
+      - outputs/classification_test_results.png:
+          cache: false
+      - outputs/classification_bias_by_station.png:
+          cache: false
+      - outputs/classification_feature_importance.png:
+          cache: false
+
+  train_regressor:
+    cmd: python train_regressor.py
+    deps:
+      - train_regressor.py
+      - src
+      - data/housing.csv
+    metrics:
+      - outputs/regression_metrics.json:
+          cache: false
+    plots:
+      - outputs/regression_variant_comparison.png:
+          cache: false
+      - outputs/regression_actual_vs_predicted.png:
+          cache: false
+      - outputs/regression_feature_importance.png:
+          cache: false

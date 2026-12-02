@@ -1,0 +1,97 @@
+schema: '2.0'
+stages:
+  eda:
+    cmd: python run_eda.py
+    deps:
+    - path: data/bank-full.csv
+      hash: md5
+      md5: 754954d29a573fb8ff0a6f327960d9cf
+      size: 4655560
+    - path: data/credit_card_default.csv
+      hash: md5
+      md5: 50b58a0155974d8d22a10691158c2694
+      size: 2897209
+    - path: run_eda.py
+      hash: md5
+      md5: e7b005cbeb9333aeceef8f0bf5348f51
+      size: 2713
+    - path: src
+      hash: md5
+      md5: 501ff90f2d5719a070b87844ecfe2b66.dir
+      size: 15369
+      nfiles: 8
+    outs:
+    - path: outputs/eda_bank.md
+      hash: md5
+      md5: e82a5c2e061c941fb06489f611e4e39d
+      size: 3470
+    - path: outputs/eda_bank_distributions.png
+      hash: md5
+      md5: 0aafa1814078aefbdff40d667c1b8e1e
+      size: 89792
+    - path: outputs/eda_credit.md
+      hash: md5
+      md5: ef88b1bc2ebf9e66e98e34954d3c8664
+      size: 4771
+    - path: outputs/eda_credit_distributions.png
+      hash: md5
+      md5: 283165ac4deb6ede96bcdad8df421544
+      size: 180177
+  train_bank:
+    cmd: python train_bank.py
+    deps:
+    - path: data/bank-full.csv
+      hash: md5
+      md5: 754954d29a573fb8ff0a6f327960d9cf
+      size: 4655560
+    - path: src
+      hash: md5
+      md5: 501ff90f2d5719a070b87844ecfe2b66.dir
+      size: 15369
+      nfiles: 8
+    - path: train_bank.py
+      hash: md5
+      md5: 4cf3a456a48c684f02bac0e499820b32
+      size: 3547
+    outs:
+    - path: outputs/bank_metrics.json
+      hash: md5
+      md5: fe110896d1821ef72ea9f3b79eb3e22b
+      size: 2613
+    - path: outputs/bank_model_comparison.png
+      hash: md5
+      md5: 50f7c5400cc8da117ed5806b53e81dcd
+      size: 45113
+    - path: outputs/bank_pr_curves.png
+      hash: md5
+      md5: c4a93773866c3cc08a77c9b0b18e6274
+      size: 68455
+  train_credit:
+    cmd: python train_credit.py
+    deps:
+    - path: data/credit_card_default.csv
+      hash: md5
+      md5: 50b58a0155974d8d22a10691158c2694
+      size: 2897209
+    - path: src
+      hash: md5
+      md5: 501ff90f2d5719a070b87844ecfe2b66.dir
+      size: 15369
+      nfiles: 8
+    - path: train_credit.py
+      hash: md5
+      md5: 00330992d131f4a910942a17d3d9e2be
+      size: 3821
+    outs:
+    - path: outputs/credit_fairness.png
+      hash: md5
+      md5: 15232743779b0e2f367f71b7ea82da8d
+      size: 52138
+    - path: outputs/credit_metrics.json
+      hash: md5
+      md5: d7e214fd1ec3b290099ffedc260addba
+      size: 3595
+    - path: outputs/credit_model_comparison.png
+      hash: md5
+      md5: 07b1575f12d2f05f0778cca5efac3628
+      size: 35748

@@ -3,3 +3,5 @@
     remote = origin
 ['remote "origin"']
     url = https://dagshub.com/manan348/ml_projects.dvc
+    auth = basic
+    user = manan348

@@ -53,7 +53,7 @@ All scaling and encoding happen inside a pipeline fitted on training data only. 
 ├── train_credit.py     # linear vs RBF + fairness check
 ├── src/                # config, data, features, pipelines, evaluation, eda, plots
 ├── tests/              # unit tests
-├── data/               # bank-full.csv, credit_card_default.csv
+├── data/               # *.csv.dvc pointers (dvc pull fetches bank-full.csv, credit_card_default.csv)
 └── outputs/            # figures and metrics
 ```
 
@@ -61,6 +61,7 @@ All scaling and encoding happen inside a pipeline fitted on training data only. 
 
 ```bash
 pip install -r requirements.txt
+dvc pull                 # from the repository root: fetches the data (DVC, stored on DagsHub)
 python run_eda.py
 python train_bank.py      # ~16 min
 python train_credit.py    # ~5 min

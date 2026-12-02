@@ -1,0 +1,48 @@
+stages:
+  eda:
+    cmd: python run_eda.py
+    deps:
+      - run_eda.py
+      - src
+      - data/bank-full.csv
+      - data/credit_card_default.csv
+    outs:
+      - outputs/eda_bank.md:
+          cache: false
+      - outputs/eda_credit.md:
+          cache: false
+    plots:
+      - outputs/eda_bank_distributions.png:
+          cache: false
+      - outputs/eda_credit_distributions.png:
+          cache: false
+
+  train_bank:
+    cmd: python train_bank.py
+    deps:
+      - train_bank.py
+      - src
+      - data/bank-full.csv
+    metrics:
+      - outputs/bank_metrics.json:
+          cache: false
+    plots:
+      - outputs/bank_model_comparison.png:
+          cache: false
+      - outputs/bank_pr_curves.png:
+          cache: false
+
+  train_credit:
+    cmd: python train_credit.py
+    deps:
+      - train_credit.py
+      - src
+      - data/credit_card_default.csv
+    metrics:
+      - outputs/credit_metrics.json:
+          cache: false
+    plots:
+      - outputs/credit_model_comparison.png:
+          cache: false
+      - outputs/credit_fairness.png:
+          cache: false

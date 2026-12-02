@@ -1,0 +1,5 @@
+outs:
+- md5: 388c58c47110c2ebfd95bdf9d4b4d885
+  size: 27200
+  hash: md5
+  path: marketing_sales_data.csv

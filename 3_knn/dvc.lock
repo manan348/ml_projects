@@ -1,0 +1,102 @@
+schema: '2.0'
+stages:
+  knn_classification:
+    cmd: python knn_classification.py
+    deps:
+    - path: creditcard.csv
+      hash: md5
+      md5: e90efcb83d69faf99fcab8b0255024de
+      size: 150828752
+    - path: knn_classification.py
+      hash: md5
+      md5: 53487358214a61d5692cda37db4133f2
+      size: 24109
+    - path: tracking.py
+      hash: md5
+      md5: 533e3c82e59d6107e3a268d76b69deaa
+      size: 2367
+    outs:
+    - path: outputs/classification_3d_pca.png
+      hash: md5
+      md5: 04371dbe0b7ec7ff181592d8b41d171b
+      size: 179618
+    - path: outputs/classification_before_after.png
+      hash: md5
+      md5: bbf9cf3f57b910f3e40f232e422b4f86
+      size: 27398
+    - path: outputs/classification_class_distribution.png
+      hash: md5
+      md5: ef7c58aaae0f28c1e18566bd15789909
+      size: 20816
+    - path: outputs/classification_confusion_matrix.png
+      hash: md5
+      md5: 684a543d3d277a8a2d4f048c04d86f2c
+      size: 30897
+    - path: outputs/classification_grid_search.png
+      hash: md5
+      md5: eda6681d33a3ee4e00ca6949a5efa109
+      size: 44693
+    - path: outputs/classification_pca_variance.png
+      hash: md5
+      md5: 43fb4627705085036155d46b0f416411
+      size: 41547
+    - path: outputs/classification_pr_curve.png
+      hash: md5
+      md5: f4782ee6ce5f1b2bc52349928dfe2990
+      size: 37292
+    - path: outputs/classification_roc_curve.png
+      hash: md5
+      md5: acfcd9abe838efcb3a6e9b604f802a05
+      size: 37795
+    - path: outputs/classification_threshold_curve.png
+      hash: md5
+      md5: 10b977d6c236aea9f1393472d61f55b5
+      size: 62255
+    - path: outputs/classification_variant_comparison.png
+      hash: md5
+      md5: 7b46d0bfdbd8aa6f16f43139b339cb4f
+      size: 53543
+  knn_regression:
+    cmd: python knn_regression.py
+    deps:
+    - path: Concrete_Data.xls
+      hash: md5
+      md5: 75292ff5ba068483a60e67fc444baaed
+      size: 124928
+    - path: knn_regression.py
+      hash: md5
+      md5: 117502a25b0e500b755670dafe4dd569
+      size: 13092
+    - path: tracking.py
+      hash: md5
+      md5: 533e3c82e59d6107e3a268d76b69deaa
+      size: 2367
+    outs:
+    - path: outputs/regression_actual_vs_predicted.png
+      hash: md5
+      md5: 6c204702f28428d6b4554a85713eb9bc
+      size: 66358
+    - path: outputs/regression_correlation_heatmap.png
+      hash: md5
+      md5: 5946b99abde8bccc45f3aa21b5a44d3a
+      size: 107252
+    - path: outputs/regression_cv_rmse_vs_k.png
+      hash: md5
+      md5: f252d8b59f1d7e9c8eb31ba57570f0f8
+      size: 43991
+    - path: outputs/regression_feature_importance.png
+      hash: md5
+      md5: 1b1562ea5be25dfbbdbb46baef5a4216
+      size: 30056
+    - path: outputs/regression_outlier_comparison.png
+      hash: md5
+      md5: 4814e33bd9b28b96b408a6835d7021e0
+      size: 22319
+    - path: outputs/regression_residuals.png
+      hash: md5
+      md5: 0d5d9e326b28f6e5a47f326f0e0458f4
+      size: 48393
+    - path: outputs/regression_target_distribution.png
+      hash: md5
+      md5: 0768ba47bab4308b154b4b8e07050253
+      size: 39144

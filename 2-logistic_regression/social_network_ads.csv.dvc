@@ -1,0 +1,5 @@
+outs:
+- md5: 587999078373af9327fcc7ef96821e89
+  size: 10926
+  hash: md5
+  path: social_network_ads.csv

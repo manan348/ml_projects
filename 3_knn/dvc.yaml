@@ -1,0 +1,50 @@
+stages:
+  knn_classification:
+    cmd: python knn_classification.py
+    deps:
+      - knn_classification.py
+      - tracking.py
+      - creditcard.csv
+    plots:
+      - outputs/classification_class_distribution.png:
+          cache: false
+      - outputs/classification_pca_variance.png:
+          cache: false
+      - outputs/classification_variant_comparison.png:
+          cache: false
+      - outputs/classification_grid_search.png:
+          cache: false
+      - outputs/classification_threshold_curve.png:
+          cache: false
+      - outputs/classification_confusion_matrix.png:
+          cache: false
+      - outputs/classification_roc_curve.png:
+          cache: false
+      - outputs/classification_pr_curve.png:
+          cache: false
+      - outputs/classification_before_after.png:
+          cache: false
+      - outputs/classification_3d_pca.png:
+          cache: false
+
+  knn_regression:
+    cmd: python knn_regression.py
+    deps:
+      - knn_regression.py
+      - tracking.py
+      - Concrete_Data.xls
+    plots:
+      - outputs/regression_target_distribution.png:
+          cache: false
+      - outputs/regression_correlation_heatmap.png:
+          cache: false
+      - outputs/regression_outlier_comparison.png:
+          cache: false
+      - outputs/regression_feature_importance.png:
+          cache: false
+      - outputs/regression_actual_vs_predicted.png:
+          cache: false
+      - outputs/regression_residuals.png:
+          cache: false
+      - outputs/regression_cv_rmse_vs_k.png:
+          cache: false

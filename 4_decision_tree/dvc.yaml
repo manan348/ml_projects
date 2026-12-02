@@ -1,0 +1,66 @@
+stages:
+  regression:
+    cmd: python decision_tree_regression.py
+    deps:
+      - decision_tree_regression.py
+      - tracking.py
+      - housing.csv
+    metrics:
+      - outputs/regression_metrics.json:
+          cache: false
+    plots:
+      - outputs/regression_target_distribution.png:
+          cache: false
+      - outputs/regression_depth_curve.png:
+          cache: false
+      - outputs/regression_variant_comparison.png:
+          cache: false
+      - outputs/regression_actual_vs_predicted.png:
+          cache: false
+      - outputs/regression_residuals.png:
+          cache: false
+      - outputs/regression_feature_importance.png:
+          cache: false
+      - outputs/regression_tree_top_levels.png:
+          cache: false
+
+  classification:
+    cmd: python decision_tree_classification.py
+    deps:
+      - decision_tree_classification.py
+      - tracking.py
+      - olist_customers_dataset.csv
+      - olist_geolocation_dataset.csv
+      - olist_order_items_dataset.csv
+      - olist_order_payments_dataset.csv
+      - olist_order_reviews_dataset.csv
+      - olist_orders_dataset.csv
+      - olist_products_dataset.csv
+      - olist_sellers_dataset.csv
+      - product_category_name_translation.csv
+    metrics:
+      - outputs/classification_metrics.json:
+          cache: false
+    plots:
+      - outputs/classification_target_distribution.png:
+          cache: false
+      - outputs/classification_is_late_depth_curve.png:
+          cache: false
+      - outputs/classification_is_late_threshold.png:
+          cache: false
+      - outputs/classification_is_late_test_results.png:
+          cache: false
+      - outputs/classification_is_late_feature_importance.png:
+          cache: false
+      - outputs/classification_is_late_tree_top_levels.png:
+          cache: false
+      - outputs/classification_bad_review_depth_curve.png:
+          cache: false
+      - outputs/classification_bad_review_threshold.png:
+          cache: false
+      - outputs/classification_bad_review_test_results.png:
+          cache: false
+      - outputs/classification_bad_review_feature_importance.png:
+          cache: false
+      - outputs/classification_bad_review_tree_top_levels.png:
+          cache: false

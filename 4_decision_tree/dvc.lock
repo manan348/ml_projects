@@ -1,0 +1,146 @@
+schema: '2.0'
+stages:
+  regression:
+    cmd: python decision_tree_regression.py
+    deps:
+    - path: decision_tree_regression.py
+      hash: md5
+      md5: 7e031b7becc0a96d00535f0c4ec7e665
+      size: 10890
+    - path: housing.csv
+      hash: md5
+      md5: d1c47305887e2252bf1ccbd74ff159a6
+      size: 1423529
+    - path: tracking.py
+      hash: md5
+      md5: 42b6d64b6b01a0570a4bee835f57e9f6
+      size: 2296
+    outs:
+    - path: outputs/regression_actual_vs_predicted.png
+      hash: md5
+      md5: a128cbb1df0fb05ccdf4fba3a3fbdc15
+      size: 152912
+    - path: outputs/regression_depth_curve.png
+      hash: md5
+      md5: c54f35791d62d647a0868c670c4e9a64
+      size: 56031
+    - path: outputs/regression_feature_importance.png
+      hash: md5
+      md5: 2464af1cb9afde2e7b3560023ac4b7bb
+      size: 38784
+    - path: outputs/regression_metrics.json
+      hash: md5
+      md5: 6834d4dd1eac5f0cfe7ece4b18e3ab6b
+      size: 1596
+    - path: outputs/regression_residuals.png
+      hash: md5
+      md5: b99675a60cdcfa401668ea23c6686eea
+      size: 111317
+    - path: outputs/regression_target_distribution.png
+      hash: md5
+      md5: 6da52f744ca7361537b7bac703c3ea6d
+      size: 30718
+    - path: outputs/regression_tree_top_levels.png
+      hash: md5
+      md5: 3a9553954864fef516d2655537498574
+      size: 228590
+    - path: outputs/regression_variant_comparison.png
+      hash: md5
+      md5: 51a2da51c72a8aefd875424d7523e335
+      size: 27516
+  classification:
+    cmd: python decision_tree_classification.py
+    deps:
+    - path: decision_tree_classification.py
+      hash: md5
+      md5: 88b674f195885e7472d8eb5641379186
+      size: 17148
+    - path: olist_customers_dataset.csv
+      hash: md5
+      md5: 8a2c4244856aab4bde3b8ed81f8ca251
+      size: 9033957
+    - path: olist_geolocation_dataset.csv
+      hash: md5
+      md5: 6d8464e41c8e2013955e437b6b4fafbd
+      size: 61273883
+    - path: olist_order_items_dataset.csv
+      hash: md5
+      md5: f4fa76976662e9cba0633f9e49ed2645
+      size: 15438671
+    - path: olist_order_payments_dataset.csv
+      hash: md5
+      md5: 75ce0c041d18e5f250c5cea9a8042944
+      size: 5777138
+    - path: olist_order_reviews_dataset.csv
+      hash: md5
+      md5: 914066be00d2db0c3d857f071cff1688
+      size: 14451670
+    - path: olist_orders_dataset.csv
+      hash: md5
+      md5: 8bd60e55c1ca229d9f70b62f3e72f22c
+      size: 17654914
+    - path: olist_products_dataset.csv
+      hash: md5
+      md5: e935401104a3669223b83c9a01fdf5ca
+      size: 2379446
+    - path: olist_sellers_dataset.csv
+      hash: md5
+      md5: 5b22c02facdf842d6c0aea36e1849018
+      size: 174703
+    - path: product_category_name_translation.csv
+      hash: md5
+      md5: 4196d142e8f2b9697521fc50c97f626b
+      size: 2613
+    - path: tracking.py
+      hash: md5
+      md5: 42b6d64b6b01a0570a4bee835f57e9f6
+      size: 2296
+    outs:
+    - path: outputs/classification_bad_review_depth_curve.png
+      hash: md5
+      md5: 8ea089fbf5ec824d67ef4b21211e0d43
+      size: 44921
+    - path: outputs/classification_bad_review_feature_importance.png
+      hash: md5
+      md5: b7d8071615353a0339d812f318aebc11
+      size: 52130
+    - path: outputs/classification_bad_review_test_results.png
+      hash: md5
+      md5: 100539aa1dd076903bcad1007deb80b1
+      size: 63475
+    - path: outputs/classification_bad_review_threshold.png
+      hash: md5
+      md5: 8d4e2d29237a0b869eb8144f8f5e0d90
+      size: 56608
+    - path: outputs/classification_bad_review_tree_top_levels.png
+      hash: md5
+      md5: 232f8a9e5f0da991c1d44101ac8b71a1
+      size: 258091
+    - path: outputs/classification_is_late_depth_curve.png
+      hash: md5
+      md5: 3d741bf2ba121e01bcf715af7c77a65d
+      size: 40307
+    - path: outputs/classification_is_late_feature_importance.png
+      hash: md5
+      md5: e9cfddd73502f6fcc2c712ee7b29f268
+      size: 59027
+    - path: outputs/classification_is_late_test_results.png
+      hash: md5
+      md5: fafd2bc5b92f2a6c753007b63c179e01
+      size: 58416
+    - path: outputs/classification_is_late_threshold.png
+      hash: md5
+      md5: 669bf9fa6a81a6da52313e77b07037e7
+      size: 53212
+    - path: outputs/classification_is_late_tree_top_levels.png
+      hash: md5
+      md5: 071a831e4b1d2d73904bbc541b167ba4
+      size: 228645
+    - path: outputs/classification_metrics.json
+      hash: md5
+      md5: 655dee89eab333c46cf5b0f2b16cf397
+      size: 3911
+    - path: outputs/classification_target_distribution.png
+      hash: md5
+      md5: 4a404451d996736a8b880137828ed43a
+      size: 36599
