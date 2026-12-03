@@ -1,43 +1,43 @@
 # Machine Learning Projects
 
-One project per algorithm, from linear regression to gradient boosting. Code is on [GitHub](https://github.com/manan348/ml_projects); [DagsHub](https://dagshub.com/manan348/ml_projects) mirrors it and also stores the datasets (DVC) and the pipelines.
+Supervised learning projects organised by algorithm. Each folder contains its own README with methodology and results.
 
-| Folder | Topic |
+| Folder | Projects |
 |---|---|
-| `1-linear_regression` | student performance, marketing sales (notebooks) |
-| `2-logistic_regression` | binary, multinomial and multi-output logistic regression (notebooks) |
-| `3_knn` | credit-card fraud detection, concrete strength |
-| `4_decision_tree` | California housing, Olist late deliveries and bad reviews |
-| `5_random_forest` | rain tomorrow (weatherAUS), California housing |
-| `6_gradient_boosting` | heart disease, diabetes risk score, MovieLens ranking |
-| `7_svm` | bank marketing (kernel comparison), credit-card default |
+| [`1-linear_regression`](1-linear_regression) | Student performance, marketing sales |
+| [`2-logistic_regression`](2-logistic_regression) | Purchase prediction, hypertension, math performance, air quality |
+| [`3_knn`](3_knn) | Credit-card fraud detection, concrete strength |
+| [`4_decision_tree`](4_decision_tree) | California housing, Olist deliveries and reviews |
+| [`5_random_forest`](5_random_forest) | Rain prediction (weatherAUS), California housing |
+| [`6_gradient_boosting`](6_gradient_boosting) | Heart disease, diabetes risk score, movie ranking |
+| [`7_svm`](7_svm) | Bank marketing, credit-card default |
 
-## Data and pipelines (DVC)
+## Data and pipelines
 
-The whole repository is **one DVC project**: datasets are not stored in Git but as small `*.dvc` pointer files, with the data itself on DagsHub storage. Folders 3–7 each have a `dvc.yaml` pipeline (data → EDA / training → metrics and plots); together they form one DAG.
+The repository is a single [DVC](https://dvc.org) project. Datasets are stored on [DagsHub](https://dagshub.com/manan348/ml_projects) and referenced in Git by `*.dvc` pointer files. Folders 3 to 7 define `dvc.yaml` pipelines that link each dataset to its training stages, metrics and plots.
 
 ```bash
 git clone https://github.com/manan348/ml_projects.git
 cd ml_projects
 pip install dvc
-dvc pull          # downloads every dataset
-dvc dag           # shows how datasets, stages and outputs are connected
-dvc repro         # re-runs only the stages whose data or code changed
-dvc metrics show  # all metrics files in one table
+dvc pull           # download all datasets
+dvc dag            # view the pipeline graph
+dvc repro          # re-run stages whose data or code changed
+dvc metrics show   # compare metrics across projects
 ```
 
-The MovieLens data used in `6_gradient_boosting` may not be redistributed, so it is not in DVC; download it as described in that folder's README.
+MovieLens 1M (used in `6_gradient_boosting`) cannot be redistributed and must be downloaded separately.
 
-## Publishing changes
-
-DagsHub mirrors GitHub, so code goes to GitHub and data goes to DagsHub storage:
+## Contributing changes
 
 ```bash
-dvc add <folder>/data/new_file.csv    # only when adding a dataset
-dvc repro                              # refresh pipeline outputs if something changed
-git add . && git commit -m "..."
-dvc push                               # data -> DagsHub storage
-git push                               # code -> GitHub -> mirrored to DagsHub
+dvc add <path/to/new_dataset.csv>   # when adding data
+dvc repro
+git add . && git commit -m "<message>"
+dvc push                             # data to DagsHub
+git push                             # code to GitHub (mirrored to DagsHub)
 ```
 
-`dvc push` needs a DagsHub token, stored only locally: `dvc remote modify origin --local password <token>`.
+## License
+
+MIT. See [LICENSE](LICENSE).

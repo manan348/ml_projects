@@ -1,67 +1,60 @@
-# Support Vector Machine Projects
+# Support Vector Machines
 
-Two leakage-free SVM projects, written as a modular Python package:
+Two leakage-free SVM projects written as a Python package (`src/`) with entry-point scripts. Scaling and encoding run inside pipelines fitted on training data. Kernel SVMs are tuned on a 10,000-row training sample, refit on the full training set and scored on the test set once.
 
-1. **Bank marketing** ([UCI](https://archive.ics.uci.edu/dataset/222/bank+marketing), 45k calls): will a client subscribe a term deposit? Compares linear, RBF, polynomial and sigmoid kernels.
-2. **Credit-card default** ([UCI](https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients), 30k clients): will a client default next month? Linear vs RBF SVM, with a fairness check.
+## 1. Bank Marketing (kernel comparison)
 
-All scaling and encoding happen inside a pipeline fitted on training data only. Kernels are tuned on a 10,000-row sample of the training set (kernel SVMs slow down sharply with more rows), refit on the full training set and scored on the test set once.
+[UCI Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank+marketing), 45,211 calls, 11.7% success. Call duration is excluded because it is only known after the call.
 
-## 1. Bank marketing
+| Model (test set) | PR-AUC | ROC-AUC | F1 |
+|---|---|---|---|
+| Logistic regression | 0.412 | 0.772 | 0.379 |
+| SVM linear | 0.408 | 0.772 | 0.382 |
+| SVM RBF | 0.425 | 0.793 | 0.454 |
+| SVM polynomial | 0.423 | 0.792 | 0.460 |
+| SVM sigmoid | 0.375 | 0.753 | 0.373 |
 
-**Key EDA findings** ([`outputs/eda_bank.md`](outputs/eda_bank.md)):
-- 11.7 % of calls succeed, so the main metric is **PR-AUC**.
-- `duration` (call length) is only known after the call, so it leaks the outcome and is removed.
-- The original notebooks used the first 20,000 rows only: May–Aug 2008, 4.6 % success, no previously contacted clients.
+- RBF and polynomial kernels outperform linear models slightly; the sigmoid kernel is weakest.
 
-| Model (test set) | PR-AUC | ROC-AUC | F1 | Recall |
-|---|---|---|---|---|
-| Logistic regression | 0.412 | 0.772 | 0.379 | 0.642 |
-| SVM linear | 0.408 | 0.772 | 0.382 | 0.649 |
-| **SVM RBF** | **0.425** | **0.793** | 0.454 | 0.595 |
-| SVM polynomial (degree 2) | 0.423 | 0.792 | **0.460** | 0.590 |
-| SVM sigmoid | 0.375 | 0.753 | 0.373 | 0.609 |
+## 2. Credit-Card Default
 
-- Non-linear kernels (RBF, polynomial) beat linear models, but only slightly; sigmoid is the weakest.
-- Without the leaky `duration` column, about 0.42 PR-AUC is realistic (chance is 0.12).
-- Clients aged 60+ subscribe far more often (43 %), and the model flags 91 % of them.
+[UCI Default of Credit Card Clients](https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients), 30,000 clients, 22% default.
 
-## 2. Credit-card default
+| Model (test set) | PR-AUC | ROC-AUC | F1 |
+|---|---|---|---|
+| Logistic regression | 0.500 | 0.750 | 0.507 |
+| SVM linear | 0.497 | 0.749 | 0.510 |
+| SVM RBF | 0.494 | 0.763 | 0.531 |
 
-| Model (test set) | PR-AUC | ROC-AUC | F1 | Recall |
-|---|---|---|---|---|
-| Logistic regression | **0.500** | 0.750 | 0.507 | 0.582 |
-| SVM linear | 0.497 | 0.749 | 0.510 | 0.576 |
-| SVM RBF | 0.494 | **0.763** | **0.531** | **0.589** |
+- Repayment history carries most of the signal, so all models perform similarly.
+- Recall is similar for women (0.56) and men (0.60) and across age groups.
 
-- All three models are close: repayment history (`PAY_x`) carries most of the signal.
-- **Fairness:** recall is similar for women (0.56) and men (0.60) and across age groups; the small "other" education group (82 test clients, 6 % default) gets no positive predictions.
+## Fixes from the original notebooks
 
-## What was fixed from the original notebooks
+- A separate scaler was fitted on the test set; outlier handling ran before the split.
+- A column-order bug swapped the scaled `duration` and `campaign` values.
+- Call duration and the row ID were used as features.
+- Only the first 20,000 bank records (May–August 2008) were used.
 
-- A second scaler was fitted on the test set; outlier capping and log transforms ran before the split.
-- A bug assigned the scaled `campaign` values to `duration` and vice versa.
-- `duration` (outcome leak) and `ID` (row number) were used as features.
-- Only the first 20,000 bank rows were used; the three kernel notebooks were copies with one line changed.
-
-## Project structure
+## Structure
 
 ```
 7_svm/
-├── run_eda.py          # EDA reports for both datasets
-├── train_bank.py       # kernel comparison
-├── train_credit.py     # linear vs RBF + fairness check
-├── src/                # config, data, features, pipelines, evaluation, eda, plots
-├── tests/              # unit tests
-├── data/               # *.csv.dvc pointers (dvc pull fetches bank-full.csv, credit_card_default.csv)
-└── outputs/            # figures and metrics
+├── run_eda.py
+├── train_bank.py
+├── train_credit.py
+├── src/        # data, features, pipelines, evaluation, eda, plots
+├── tests/
+├── data/       # *.csv.dvc pointers
+├── dvc.yaml
+└── outputs/
 ```
 
 ## Usage
 
 ```bash
 pip install -r requirements.txt
-dvc pull                 # from the repository root: fetches the data (DVC, stored on DagsHub)
+dvc pull                  # from the repository root
 python run_eda.py
 python train_bank.py      # ~16 min
 python train_credit.py    # ~5 min
