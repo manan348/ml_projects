@@ -16,8 +16,6 @@ Both scripts split the data first, fit every preprocessing step on training data
 
 > `creditcard.csv` is about 150 MB, which is over GitHub's 100 MB file limit, so it is **not stored in Git**. It is versioned with [DVC](https://dvc.org) (see `creditcard.csv.dvc`). Get it either with `dvc pull` (from the DagsHub copy of this repository) or by downloading it from [Kaggle: Credit Card Fraud Detection](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud) and placing it in this folder.
 
-![Class imbalance](outputs/classification_class_distribution.png)
-
 ### Methodology
 
 1. **Split first:** stratified 70/30 train/test split before any modelling. The training set is split again (80/20) into a *fit* part and a *validation* part. Every decision below is made on the validation part, and the test set is scored once at the end.
@@ -35,8 +33,6 @@ Both scripts split the data first, fit every preprocessing step on training data
    `k` ∈ {3, 5, 7, 11, 15, 25, 40} and weights ∈ {uniform, distance} are all read off one neighbour search per variant, so the grid is cheap. The threshold is the one that maximises F1 on the validation split.
 5. **Final model:** the variant with the best validation PR-AUC is refit on the full training set and evaluated once on the test set, next to the baseline. ROC-AUC and PR-AUC use predicted probabilities.
 
-![PCA explained variance](outputs/classification_pca_variance.png)
-
 ### Validation comparison (39,873 rows, 69 frauds)
 
 Thresholds are tuned on this same split, so rows B to E are slightly optimistic. Treat small differences as noise.
@@ -50,11 +46,7 @@ Thresholds are tuned on this same split, so rows B to E are slightly optimistic.
 | E1: C, no `Time`, log `Amount`, PCA 15 | 0.871 | 0.951 | 0.841 | 0.892 |
 | **E2: C, no `Time`, log `Amount`, no PCA** | **0.889** | 0.982 | 0.797 | 0.880 |
 
-![Variant comparison](outputs/classification_variant_comparison.png)
-
 Selected: **E2** (`k = 40`, distance weights, threshold 0.725). C, D, E1 and E2 are within noise of each other. What clearly matters is dropping or reducing SMOTE and tuning the threshold.
-
-![Threshold trade-off](outputs/classification_threshold_curve.png)
 
 ### Results (test set, 85,443 transactions, 148 frauds)
 
@@ -74,19 +66,6 @@ Confusion matrix of the final model:
 |---|---|---|
 | **Actual non-fraud** | 85,293 | 2 |
 | **Actual fraud** | 47 | 101 |
-
-![Before vs after](outputs/classification_before_after.png)
-
-<p align="center">
-  <img src="outputs/classification_confusion_matrix.png" width="45%" alt="Confusion matrix">
-  <img src="outputs/classification_grid_search.png" width="50%" alt="Hyperparameter heatmap">
-</p>
-<p align="center">
-  <img src="outputs/classification_roc_curve.png" width="45%" alt="ROC curve">
-  <img src="outputs/classification_pr_curve.png" width="45%" alt="Precision-recall curve">
-</p>
-
-![3-D view of predictions](outputs/classification_3d_pca.png)
 
 ### Key Findings
 
@@ -111,11 +90,6 @@ Confusion matrix of the final model:
 | `age` | Age of the concrete in days |
 | `strength` | Compressive strength in MPa (target) |
 
-<p align="center">
-  <img src="outputs/regression_target_distribution.png" width="48%" alt="Target distribution">
-  <img src="outputs/regression_correlation_heatmap.png" width="48%" alt="Correlation heatmap">
-</p>
-
 ### Methodology
 
 1. **Duplicate recipes:** 25 exact duplicate rows exist, and more rows share the same recipe and age with different strengths. These are merged into one row (mean strength), leaving 996 rows. This is done before the split so the same recipe cannot appear in both train and test.
@@ -124,8 +98,6 @@ Confusion matrix of the final model:
 4. **Tuning:** `StandardScaler` + `KNeighborsRegressor` in a pipeline, 5-fold CV over `n_neighbors` 1 to 20, `weights` (uniform / distance), and `p` (Manhattan / Euclidean), scored by RMSE.
 5. **Outlier comparison:** both variants are re-scored on identical, unfiltered validation folds, so the comparison is fair.
 6. **Final evaluation:** one pass on the held-out test set.
-
-![Outlier comparison](outputs/regression_outlier_comparison.png)
 
 ### Results
 
@@ -138,15 +110,6 @@ Selected model: outliers removed, `n_neighbors = 3`, `weights = distance`, `p = 
 | **Test RMSE** | **8.14 MPa** |
 | Test MAE | 5.86 MPa |
 | Test R² | 0.723 |
-
-<p align="center">
-  <img src="outputs/regression_actual_vs_predicted.png" width="48%" alt="Actual vs predicted">
-  <img src="outputs/regression_residuals.png" width="48%" alt="Residuals">
-</p>
-<p align="center">
-  <img src="outputs/regression_cv_rmse_vs_k.png" width="48%" alt="CV RMSE vs k">
-  <img src="outputs/regression_feature_importance.png" width="48%" alt="Permutation importance">
-</p>
 
 ### Key Findings
 
